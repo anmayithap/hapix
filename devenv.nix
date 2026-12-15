@@ -10,8 +10,11 @@
 
   evaluated = hapix.evaluate {
     inherit inputs;
-
     root = ./.;
+    modules = [
+      ./modules
+      ./tests
+    ];
   };
 in
   evaluated.out.devenv

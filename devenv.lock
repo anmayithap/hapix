@@ -101,16 +101,16 @@
     },
     "yen": {
       "locked": {
-        "lastModified": 1796269697,
-        "narHash": "sha256-ytx19aBOC8ZUyFk44RztM5EMpiW1inCBdTj4pC/KVGg=",
+        "lastModified": 1796961119,
+        "narHash": "sha256-nzNVunJggfgwRgROpMJC24BjKKFxxHBws8OxiNnSIik=",
         "owner": "vic",
         "repo": "yen",
-        "rev": "9be3e3f1e7d414d215bc4ffcfdfe6442bf31ff37",
+        "rev": "c727b3a5d068ec3605262914ae83d009255a6fe8",
         "type": "github"
       },
       "original": {
         "owner": "vic",
-        "ref": "main",
+        "ref": "v2.0.0",
         "repo": "yen",
         "type": "github"
       }

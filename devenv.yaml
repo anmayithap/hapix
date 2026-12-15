@@ -10,4 +10,4 @@ inputs:
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
   yen:
-    url: github:vic/yen?ref=main
+    url: github:vic/yen?ref=v2.0.0
