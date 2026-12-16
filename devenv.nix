@@ -13,7 +13,6 @@
     root = ./.;
     modules = [
       ./modules
-      ./tests
     ];
   };
 in

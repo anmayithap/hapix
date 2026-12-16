@@ -2,6 +2,11 @@
 inputs:
   hapix-nixpkgs:
     url: github:NixOS/nixpkgs?ref=nixpkgs-unstable
+  home-manager:
+    url: github:nix-community/home-manager?ref=master
+    inputs:
+      nixpkgs:
+        follows: hapix-nixpkgs
   nix-darwin:
     url: github:nix-darwin/nix-darwin?ref=master
     inputs:
