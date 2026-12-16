@@ -21,6 +21,8 @@ in {
       description = t.derive t.str (environment: "Окружение `${environment.name}`");
       #: Временная зона окружения
       timezone = yen.kinds.timezone;
+      #: Режим отладки
+      debug = t.opt t.bool false;
       #: Группы доступа, требуемые для предоставления доступа
       acl-groups = t.opt (t.listOf yen.kinds.group) [];
     };
