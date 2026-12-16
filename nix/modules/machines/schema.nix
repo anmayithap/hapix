@@ -133,7 +133,7 @@ in {
 
     fields = {
       #: Движок сборки `workstation`
-      builder = yen.kinds.system-builder;
+      system-builder = yen.kinds.system-builder;
     };
 
     spawns = {
@@ -141,7 +141,7 @@ in {
       #: Создаем дочерний `scope` движка сборщика для выполнения
       #: валидации только в случае инстанцирования `workstation`
       system-builder = workstation: {
-        ${workstation.builder.name} = workstation.builder;
+        ${workstation.system-builder.name} = workstation.system-builder;
       };
     };
   };
@@ -151,20 +151,20 @@ in {
 
     fields = {
       #: Движок сборки `mac`
-      builder = t.opt yen.kinds.system-builder yen.system-builder.nix-darwin;
+      system-builder = t.opt yen.kinds.system-builder yen.system-builder.nix-darwin;
     };
   };
-  yen.aspects.validate-mac-builder = {
+  yen.aspects.validate-mac-system-builder = {
     at = yen.kinds.mac;
     errors = {mac, ...}: let
-      engine = mac.builder.get {};
+      engine = mac.system-builder.get {};
     in
       if engine != null && engine ? lib && engine.lib ? darwinSystem
       then []
       else [
         {
-          code = "invalid-mac-builder";
-          error = "[hapix.machines]: Движок сборки `${mac.builder.name}` не умеет собирать `mac`";
+          code = "invalid-mac-system-builder";
+          error = "[hapix.machines]: Движок сборки `${mac.system-builder.name}` не умеет собирать `mac`";
         }
       ];
   };
@@ -209,5 +209,13 @@ in {
   #: state-version { 7 }
   yen.state-version."7" = {
     isNixpkgs = false;
+  };
+  #: state-version { 26.05 }
+  yen.state-version."26.05" = {
+    isNixpkgs = true;
+  };
+  #: state-version { 26.11 }
+  yen.state-version."26.11" = {
+    isNixpkgs = true;
   };
 }

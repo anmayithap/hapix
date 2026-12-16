@@ -11,7 +11,7 @@ in {
       sinks,
       ...
     }: let
-      engine = mac.builder.get {};
+      engine = mac.system-builder.get {};
       channel = mac.channel.get {};
     in {
       darwinConfigurations.${mac.name} = engine.lib.darwinSystem {
