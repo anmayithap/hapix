@@ -7,6 +7,7 @@
   ...
 }: let
   t = yen.types;
+  h = yen.helpers;
 
   D = lib.mkDefault;
 in {
@@ -85,6 +86,25 @@ in {
       then {
         home.file."${target'}/.keep" = {
           text = "";
+        };
+      }
+      else null;
+  };
+  yen.aspects.forward-home-fs = {
+    at = yen.kinds.home-fs;
+    home-directories = {
+      home-fs,
+      user,
+      workstation,
+      ...
+    }: let
+      target' = (h.machines.home-dir workstation user) + "/" + (lib.removeSuffix "/" home-fs.target);
+    in
+      if yen.same home-fs.type yen.fs-entry-type.directory
+      then {
+        ${home-fs.name} = {
+          target = target';
+          labels = home-fs.labels;
         };
       }
       else null;

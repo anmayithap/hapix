@@ -21,24 +21,6 @@ in {
         ${workstation.hm-builder.name} = workstation.hm-builder;
       };
     };
-    sinks = {
-      hm = {
-        reduce = yen.reduce.modules;
-        allowOrphan = true;
-      };
-      hmLinux = {
-        at = yen.kinds.workstation.where {system.isLinux = true;};
-        reduce = yen.reduce.modules;
-        into.hm = {hmLinux, ...}: yen.many hmLinux;
-        allowOrphan = true;
-      };
-      hmDarwin = {
-        at = yen.kinds.workstation.where {system.isLinux = false;};
-        reduce = yen.reduce.modules;
-        into.hm = {hmDarwin, ...}: yen.many hmDarwin;
-        allowOrphan = true;
-      };
-    };
   };
   yen.aspects.validate-workstation-hm-builder = {
     at = yen.kinds.workstation;
@@ -83,6 +65,9 @@ in {
         into.hm = {hmDarwin, ...}: yen.many hmDarwin;
         allowOrphan = true;
       };
+      home-directories = {
+        reduce = yen.reduce.keyed (instance: instance.name);
+      };
     };
   };
   yen.invariants.home-manager-requires-compatible-state-version = {
@@ -124,6 +109,10 @@ in {
       hm = {
         reduce = yen.reduce.modules;
         intoParent.hm = {hm, ...}: yen.many hm;
+      };
+      home-directories = {
+        reduce = yen.reduce.keyed (instance: instance.name);
+        intoParent.home-directories = {home-directories, ...}: home-directories;
       };
     };
   };
