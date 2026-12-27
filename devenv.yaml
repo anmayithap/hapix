@@ -14,5 +14,10 @@ inputs:
         follows: hapix-nixpkgs
   nixpkgs:
     url: github:cachix/devenv-nixpkgs/rolling
+  sops-nix:
+    url: github:Mic92/sops-nix?ref=master
+    inputs:
+      nixpkgs:
+        follows: hapix-nixpkgs
   yen:
     url: github:vic/yen?ref=v2.0.0
