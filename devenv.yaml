@@ -2,6 +2,11 @@
 inputs:
   den:
     url: github:denful/den?ref=latest
+  gen:
+    url: github:sini/gen?ref=main
+    inputs:
+      import-tree:
+        follows: import-tree
   hapix-nixpkgs:
     url: github:NixOS/nixpkgs?ref=nixpkgs-unstable
   home-manager:
