@@ -7,25 +7,23 @@
     key = "hapix#hapixOutputs.devenv";
 
     options.devenv = lib.mkOption {
-      type = lib.types.submodule {
-        options = {
-          imports = lib.mkOption {
-            type = lib.types.listOf lib.types.deferredModule;
-            default = [];
-            defaultText = lib.literalExpression "[]";
-            description = "Модули конфигурации `devenv.sh`";
-          };
-          machines = lib.mkOption {
-            type = lib.types.attrsOf lib.types.raw;
-            default = {};
-            defaultText = lib.literalExpression "{}";
-            description = "Машинерии извлеченные из `flake`";
-          };
-        };
-      };
+      type = lib.types.deferredModule;
       default = {};
       defaultText = lib.literalExpression "{}";
       description = "Выход `devenv.sh`";
     };
+  };
+  debug = {lib, ...}: let
+    debugOption = lib.mkOption {
+      type = lib.types.submodule {freeformType = lib.types.lazyAttrsOf lib.types.unspecified;};
+      default = {};
+      defaultText = lib.literalExpression "{}";
+      description = "Произвольный `debug` выход";
+    };
+  in {
+    key = "hapix#hapixOutputs.debug";
+
+    config.devenv.options.debug = debugOption;
+    options.flake.debug = debugOption;
   };
 }
