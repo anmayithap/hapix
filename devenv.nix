@@ -3,17 +3,18 @@
 #: -----------------------------------------------------------------------------
 #: Входная точка через `devenv.sh`. Позволяет интегрировать модульную систему
 #: `hapix` в вычисление `devenv.sh`.
-#: ВАЖНО: Если по какой-то причине в `evaluated.out` будет отсутствовать `devenv`
-#: атрибут, то `shell` не соберется, интроспекцию можно провести через `default.nix`
 {inputs, ...}: let
-  hapix = import ./nix;
+  root = ./.;
 
-  evaluated = hapix.evaluate {
-    inherit inputs;
-    root = ./.;
+  hapix = import ./nix;
+in
+  (hapix.eval {
+    inherit
+      root
+      inputs
+      ;
     modules = [
+      hapix.modules.default
       ./modules
     ];
-  };
-in
-  evaluated.out.devenv
+  }).devenv

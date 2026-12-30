@@ -1,9 +1,9 @@
 #: -----------------------------------------------------------------------------
-#: [hapix -> modules -> devenv -> schema]
+#: [hapix -> modules -> den]
 #: -----------------------------------------------------------------------------
-{yen, ...}: {
-  yen.kinds.root.sinks.devenv = {
-    reduce = yen.reduce.modules;
-    allowOrphan = true;
-  };
+#: Определение интеграции с `denful/den`
+{inputs, ...}: {
+  imports = [
+    inputs.den.flakeModules.default
+  ];
 }

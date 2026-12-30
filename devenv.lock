@@ -1,13 +1,29 @@
 {
   "nodes": {
+    "den": {
+      "locked": {
+        "lastModified": 1797622111,
+        "narHash": "sha256-/bGNvKsAc9g3Zywp/q3qi8twc+caEyt6nmi4BIE5nw0=",
+        "owner": "denful",
+        "repo": "den",
+        "rev": "e57f32c11b4caf37611dbd7b215699a7efe1c225",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denful",
+        "ref": "latest",
+        "repo": "den",
+        "type": "github"
+      }
+    },
     "devenv": {
       "locked": {
         "dir": "src/modules",
-        "lastModified": 1798168838,
-        "narHash": "sha256-lgRN3MG42RfWIN8n/NxI+rARKRWqgic3OIu213CmaJA=",
+        "lastModified": 1798617972,
+        "narHash": "sha256-JjKP5BUrymllTlB7hohltUYE/VFKmNE8LZx2olHsG5A=",
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "2653c61e7f4e8075956c8f01af3bb7ccb76d61e7",
+        "rev": "1c4e6a9706a4ada84e5f30962db90c0fd4cfa1b3",
         "type": "github"
       },
       "original": {
@@ -19,11 +35,11 @@
     },
     "hapix-nixpkgs": {
       "locked": {
-        "lastModified": 1798263493,
-        "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
+        "lastModified": 1798555731,
+        "narHash": "sha256-L3FzVy5Ykkx7hHbhPXbuKmeta08R90UNctUd+XT9ass=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
+        "rev": "6c59ec34264d197018d9025e28ee7dbfca99c74b",
         "type": "github"
       },
       "original": {
@@ -40,17 +56,33 @@
         ]
       },
       "locked": {
-        "lastModified": 1798249372,
-        "narHash": "sha256-yM6W4sQ/zq3zhPxuGWHf+3YWEmdH2kLDiOzrBLToFt4=",
+        "lastModified": 1798600324,
+        "narHash": "sha256-vrKkGYfUm3oPQJMbPNaSaJgMY5vc8FnmfkAmEY7L2Bc=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "b6cc56a63aff4bbf35f9b147820d3ff55a4acdce",
+        "rev": "8f0de8fd48aba2406b21f8b00e989374415726c8",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
         "ref": "master",
         "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "import-tree": {
+      "locked": {
+        "lastModified": 1788467110,
+        "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+        "owner": "denful",
+        "repo": "import-tree",
+        "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+        "type": "github"
+      },
+      "original": {
+        "owner": "denful",
+        "ref": "latest",
+        "repo": "import-tree",
         "type": "github"
       }
     },
@@ -61,17 +93,38 @@
         ]
       },
       "locked": {
-        "lastModified": 1798120042,
-        "narHash": "sha256-OF24AGNBAzo46raRPbYagAlIXutoG8zq9kwn0zvukt0=",
+        "lastModified": 1798434492,
+        "narHash": "sha256-A9vMSKKByiVxMSOTF5G2j41/QRfhVa3Vaa6WtvkOmMc=",
         "owner": "nix-darwin",
         "repo": "nix-darwin",
-        "rev": "01dde221faa09bec1d8a34520c7dfba645eacb13",
+        "rev": "2f904fcb274fc2a2e3b297779c995e099ec3375e",
         "type": "github"
       },
       "original": {
         "owner": "nix-darwin",
         "ref": "master",
         "repo": "nix-darwin",
+        "type": "github"
+      }
+    },
+    "nix-wrapper-modules": {
+      "inputs": {
+        "nixpkgs": [
+          "hapix-nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798603320,
+        "narHash": "sha256-71bcInF+NSMiYNkYzPLQd66cz1x9EptTAPALkskjSLA=",
+        "owner": "nix-community",
+        "repo": "nix-wrapper-modules",
+        "rev": "52f7306ec864dfeb02dca39821d32782b1b37e52",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "main",
+        "repo": "nix-wrapper-modules",
         "type": "github"
       }
     },
@@ -113,13 +166,15 @@
     },
     "root": {
       "inputs": {
+        "den": "den",
         "devenv": "devenv",
         "hapix-nixpkgs": "hapix-nixpkgs",
         "home-manager": "home-manager",
+        "import-tree": "import-tree",
         "nix-darwin": "nix-darwin",
+        "nix-wrapper-modules": "nix-wrapper-modules",
         "nixpkgs": "nixpkgs",
-        "sops-nix": "sops-nix",
-        "yen": "yen"
+        "sops-nix": "sops-nix"
       }
     },
     "sops-nix": {
@@ -140,22 +195,6 @@
         "owner": "Mic92",
         "ref": "master",
         "repo": "sops-nix",
-        "type": "github"
-      }
-    },
-    "yen": {
-      "locked": {
-        "lastModified": 1796961119,
-        "narHash": "sha256-nzNVunJggfgwRgROpMJC24BjKKFxxHBws8OxiNnSIik=",
-        "owner": "vic",
-        "repo": "yen",
-        "rev": "c727b3a5d068ec3605262914ae83d009255a6fe8",
-        "type": "github"
-      },
-      "original": {
-        "owner": "vic",
-        "ref": "v2.0.0",
-        "repo": "yen",
         "type": "github"
       }
     }

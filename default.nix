@@ -4,13 +4,14 @@
 #: Входная точка в `flakeless` nix конфигурацию. Необходима для запуска
 #: вычисление вне `devenv.sh`.
 let
-  hapix = import ./nix;
+  root = ./.;
 
-  evaluated = hapix.evaluate {
-    root = ./.;
+  hapix = import ./nix;
+in
+  (hapix.eval {
+    inherit root;
     modules = [
+      hapix.modules.default
       ./modules
     ];
-  };
-in
-  evaluated
+  }).flake

@@ -1,5 +1,7 @@
 # yaml-language-server: $schema=https://devenv.sh/devenv.schema.json
 inputs:
+  den:
+    url: github:denful/den?ref=latest
   hapix-nixpkgs:
     url: github:NixOS/nixpkgs?ref=nixpkgs-unstable
   home-manager:
@@ -7,8 +9,15 @@ inputs:
     inputs:
       nixpkgs:
         follows: hapix-nixpkgs
+  import-tree:
+    url: github:denful/import-tree?ref=latest
   nix-darwin:
     url: github:nix-darwin/nix-darwin?ref=master
+    inputs:
+      nixpkgs:
+        follows: hapix-nixpkgs
+  nix-wrapper-modules:
+    url: github:nix-community/nix-wrapper-modules?ref=main
     inputs:
       nixpkgs:
         follows: hapix-nixpkgs
@@ -19,5 +28,3 @@ inputs:
     inputs:
       nixpkgs:
         follows: hapix-nixpkgs
-  yen:
-    url: github:vic/yen?ref=v2.0.0

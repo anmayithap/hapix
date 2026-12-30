@@ -1,9 +1,9 @@
 #: -----------------------------------------------------------------------------
-#: [hapix -> evaluate]
+#: [hapix -> eval]
 #: -----------------------------------------------------------------------------
 #: Общий слой вычисления модулей для различных `entrypoint'ов`, таких как
 #: `devenv.sh` и `hapix`
-{
+{hapix}: {
   root,
   inputs ? null,
   modules ? [],
@@ -19,27 +19,25 @@
   };
 
   #: `Alias` на конечный вариант inputs
-  inputs' = inputGraph.hapixInputs;
-
-  yen = inputs'.yen;
-  yen-std = import (inputs'.yen + "/std") yen;
-
-  nixpkgs-lib = inputs'.nixpkgs.lib;
-
-  evaluated = yen.eval {
-    args = {
-      self = inputs'.self;
-      inputs = inputs';
-      lib = nixpkgs-lib;
-
-      std = yen-std;
+  inputs' =
+    inputGraph.hapixInputs
+    // {
+      inherit hapix;
     };
 
-    modules =
-      [
-        ./modules
-      ]
-      ++ modules;
+  evaluated = inputs'.nixpkgs.lib.evalModules {
+    specialArgs = {
+      inputs = inputs';
+      self = inputs'.self;
+    };
+    modules = [
+      (inputs'.import-tree modules)
+    ];
   };
-in
-  evaluated
+in {
+  inherit
+    (evaluated.config)
+    flake
+    devenv
+    ;
+}
